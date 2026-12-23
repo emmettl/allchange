@@ -687,9 +687,10 @@ for (const asc of Object.keys(passengerCatalogue.areas)) {
 console.log(`All Change optional passenger profiles: ${kibibytes(passengerCard.javaScript)} card JS / 4 KiB; ${kibibytes(passengerPulse.javaScript)} pulse JS / 4 KiB; ${kibibytes(passengerIndexBytes)} catalogue / 12 KiB; ${kibibytes(passengerLargest)} largest area / 2 KiB; ${kibibytes(passengerTotal)} full dataset / 650 KiB`)
 if (passengerCard.javaScript > 4 * 1024 || passengerCard.css > 2 * 1024 || passengerPulse.javaScript > 4 * 1024 || passengerPulse.css > 2 * 1024 || passengerIndexBytes > 12 * 1024 || passengerLargest > 2 * 1024 || passengerTotal > 650 * 1024) throw new Error('Passenger profile transfer budget exceeded')
 // Alpha.8 adds the dot-matrix glyph renderer and mode-specific cards, still loaded on demand.
+// Runtime 1.1 adds accented letters to its alphabet (about 140 bytes), hence 8.25 KiB.
 const stationBoard = await optionalCardSize(stationBoardKey)
-console.log(`All Change optional station board: ${kibibytes(stationBoard.javaScript)} JavaScript / 8.0 KiB; ${kibibytes(stationBoard.css)} CSS / 5.0 KiB`)
-if (stationBoard.javaScript > 8 * 1024 || stationBoard.css > 5 * 1024) throw new Error('Station board transfer budget exceeded')
+console.log(`All Change optional station board: ${kibibytes(stationBoard.javaScript)} JavaScript / 8.25 KiB; ${kibibytes(stationBoard.css)} CSS / 5.0 KiB`)
+if (stationBoard.javaScript > 8.25 * 1024 || stationBoard.css > 5 * 1024) throw new Error('Station board transfer budget exceeded')
 const busBoard = await optionalCardSize(busBoardKey, stationBoardKey)
 console.log(`All Change optional bus board: ${kibibytes(busBoard.javaScript)} JavaScript / 2 KiB; ${kibibytes(busBoard.css)} CSS / 1 KiB`)
 if (busBoard.javaScript > 2 * 1024 || busBoard.css > 1024) throw new Error('Bus board transfer budget exceeded')
